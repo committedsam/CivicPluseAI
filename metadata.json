@@ -1,0 +1,10 @@
+{
+  "name": "Remix: CivicPulse AI",
+  "description": "AI-powered civic issue resolution platform that enables citizens to identify, report, validate, track, and resolve community issues.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile document",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Unique user ID" },
+        "name": { "type": "string", "description": "Full name of the user" },
+        "email": { "type": "string", "description": "User email address" },
+        "password": { "type": "string", "description": "User password (unsecured/demo)" },
+        "role": { "type": "string", "enum": ["citizen", "authority", "admin"], "description": "User role" },
+        "points": { "type": "number", "description": "Gamification points" },
+        "badges": { "type": "array", "description": "List of badges" },
+        "reportedCount": { "type": "number", "description": "Number of reported issues" },
+        "department": { "type": "string", "description": "Assigned division for authority roles" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "email", "password", "role", "points", "badges", "reportedCount", "createdAt"]
+    },
+    "OfficerRequest": {
+      "title": "OfficerRequest",
+      "description": "Officer registration approval request",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Request ID" },
+        "name": { "type": "string", "description": "Full name of applicant" },
+        "email": { "type": "string", "description": "Applicant email address" },
+        "password": { "type": "string", "description": "Applicant account password" },
+        "department": { "type": "string", "description": "Requested department" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["pending", "approved", "declined"] }
+      },
+      "required": ["id", "name", "email", "password", "department", "timestamp", "status"]
+    },
+    "SystemAuditLog": {
+      "title": "SystemAuditLog",
+      "description": "System action audit log entry",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Audit log entry ID" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "action": { "type": "string", "description": "Action details description" },
+        "operator": { "type": "string", "description": "Full name of actor" },
+        "role": { "type": "string", "description": "Role of actor" }
+      },
+      "required": ["id", "timestamp", "action", "operator", "role"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles collection"
+    },
+    "/officer_requests/{requestId}": {
+      "schema": "OfficerRequest",
+      "description": "Pending officer verification requests"
+    },
+    "/audit_logs/{logId}": {
+      "schema": "SystemAuditLog",
+      "description": "Audit logs collection"
+    }
+  }
+}

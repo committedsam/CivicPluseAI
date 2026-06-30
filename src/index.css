@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Custom Color Palette Overrides */
+  --color-slate-50: #FAF5EC;  /* Rich warm background */
+  --color-slate-100: #F3EAE0; /* Soft warm linen */
+  --color-slate-200: #E6D8C9; /* Sand border */
+  --color-slate-300: #D8C2AD; /* Warm clay outline */
+  --color-slate-400: #B8A18B; /* Warm sandstone secondary */
+  --color-slate-500: #967E67; /* Midtone warm stone */
+  --color-slate-600: #7A624B;
+  --color-slate-700: #5F4B36;
+  --color-slate-800: #3E2F1E; /* Rich warm espresso (Text Primary) */
+  --color-slate-900: #261B10; /* Darkest coffee */
+
+  --color-indigo-50: #FAF5FF; /* Lavender-tinted warm cream */
+  --color-indigo-100: #F0E8FF;
+  --color-indigo-200: #E0D4FF;
+  --color-indigo-300: #CBB4FF;
+  --color-indigo-400: #9F80FF;
+  --color-indigo-500: #6366F1; /* Dynamic glowing primary */
+  --color-indigo-600: #4F46E5;
+  --color-indigo-700: #4338CA;
+  --color-indigo-800: #3730A3;
+  --color-indigo-900: #312E81;
+
+  --color-violet-500: #8B5CF6;
+  --color-teal-500: #14B8A6;
+  
+  --color-emerald-50: #ECFDF5;
+  --color-emerald-100: #D1FAE5;
+  --color-emerald-200: #A7F3D0;
+  --color-emerald-300: #6EE7B7;
+  --color-emerald-400: #34D399;
+  --color-emerald-500: #10B981;
+  --color-emerald-600: #059669;
+  --color-emerald-700: #047857;
+  --color-emerald-800: #065F46;
+  --color-emerald-900: #064E3B;
+
+  --color-amber-50: #FFFBEB;
+  --color-amber-100: #FEF3C7;
+  --color-amber-200: #FDE68A;
+  --color-amber-300: #FCD34D;
+  --color-amber-400: #FBBF24;
+  --color-amber-500: #F59E0B;
+  --color-amber-600: #D97706;
+  --color-amber-700: #B45309;
+  --color-amber-800: #92400E;
+  --color-amber-900: #78350F;
+
+  --color-red-50: #FEF2F2;
+  --color-red-100: #FEE2E2;
+  --color-red-200: #FECACA;
+  --color-red-300: #FCA5A5;
+  --color-red-400: #F87171;
+  --color-red-500: #EF4444;
+  --color-red-600: #DC2626;
+  --color-red-700: #B91C1C;
+  --color-red-800: #991B1B;
+  --color-red-900: #7F1D1D;
+
+  /* Human friendly variables mapping */
+  --color-primary: #6366F1;
+  --color-secondary: #8B5CF6;
+  --color-accent: #14B8A6;
+  --color-success: #10B981;
+  --color-warning: #F59E0B;
+  --color-error: #EF4444;
+}
+
+body {
+  background-color: #FAF5EC; /* Warm cream paper/linen background */
+  color: #3E2F1E; /* Deep coffee/espresso Text Primary color */
+  font-family: var(--font-sans);
+}
+
+/* Custom neat slim scrollbars for pastel components */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Beautiful soft glow for active cards */
+.pastel-glow-indigo {
+  box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.08), 0 8px 10px -6px rgba(99, 102, 241, 0.08);
+}
+
+.pastel-glow-success {
+  box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.08), 0 8px 10px -6px rgba(16, 185, 129, 0.08);
+}
